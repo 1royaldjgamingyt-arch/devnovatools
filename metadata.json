@@ -1,0 +1,6 @@
+{
+  "name": "DevNovaTools",
+  "description": "Everything You Need. All in One Place. Free, privacy-focused online utility tools for images, text, calculations, JSON formatting, and unit conversions with no signup required.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

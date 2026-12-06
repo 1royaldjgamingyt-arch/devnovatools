@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevNovaTools — Powerful Free Online Tools for Everyone</title>
+    <meta
+      name="description"
+      content="Use 60+ free, browser-private online tools for images, PDFs, text, calculators, developers, SEO, unit converters, dates, colors, and files with no signup."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="DevNovaTools" />
+    <meta name="theme-color" content="#070B18" />
+
+    <!-- Canonical URL (synchronized with VITE_SITE_URL at build time and updated per route) -->
+    <link rel="canonical" href="https://devnovatools.com/" />
+
+    <!--
+      Google Search Console Verification & Google Analytics 4:
+      Configure VITE_GOOGLE_SITE_VERIFICATION and VITE_GA4_MEASUREMENT_ID in .env / Vercel Environment Variables.
+      GSC verification is injected into static HTML at build time when configured; GA4 loads only when configured.
+    -->
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="DevNovaTools" />
+    <meta property="og:url" content="https://devnovatools.com/" />
+    <meta property="og:title" content="DevNovaTools — Powerful Free Online Tools for Everyone" />
+    <meta
+      property="og:description"
+      content="Use 60+ free, browser-private online tools for images, PDFs, text, calculators, developers, SEO, unit converters, dates, colors, and files with no signup."
+    />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DevNovaTools — Powerful Free Online Tools for Everyone" />
+    <meta
+      name="twitter:description"
+      content="Use 60+ free, browser-private online tools for images, PDFs, text, calculators, developers, SEO, unit converters, dates, colors, and files with no signup."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Data/Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Inline theme initialization to prevent theme flash and layout shift -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('devnovatools-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#070B18' : '#F8FAFC');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Baseline Schema.org Structured Data (replaced dynamically per route by src/utils/seo.ts) -->
+    <script id="devnovatools-structured-data" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://devnovatools.com/#organization",
+            "name": "DevNovaTools",
+            "url": "https://devnovatools.com/",
+            "description": "Free all-in-one online utility tools platform running privately in the browser with no registration or watermarks."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://devnovatools.com/#website",
+            "name": "DevNovaTools",
+            "url": "https://devnovatools.com/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://devnovatools.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://devnovatools.com/tools?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#070B18] dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-600 dark:selection:bg-blue-500/30 dark:selection:text-blue-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
